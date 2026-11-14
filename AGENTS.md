@@ -31,6 +31,10 @@ The working tree represents the user's active work.
 - **Stop and Ask:** If an implementation conflicts with documentation or an ambiguous requirement materially affects architecture, stop and ask the user rather than guessing or silently changing the design.
 - **No Speculative Robustness:** Do not add unrequested fallback layers, complex generic abstractions, or future-proofing bloat.
 
+### 3.1 Documentation & Diagram Standards
+- **Contracts Without Code Duplication:** Avoid pasting Python class or dataclass blocks into architecture/design docs. Model relationships with a Mermaid `classDiagram` (or `erDiagram`), summarize exact signatures in a concise table, and link directly to the authoritative source file (label as *(planned)* if not yet created).
+- **Policy vs. Mechanism in Diagrams:** Keep flowcharts at the domain-policy level (e.g., *"Is it a symbolic link?"*) rather than mirroring low-level Python/OS syntax (`os.lstat`, `S_ISLNK`). Capture mandatory mechanism invariants (such as non-dereferencing traversal or regular-file-only link checks) in prose or the detailed implementation manifest.
+
 ---
 
 ## 4. Operational Invariants
